@@ -31,8 +31,12 @@ try{
   return (
     
       <div>
+        <h1>Weather App</h1>
         <WeatherForm onSearch ={searchWeather} />
-        <WeatherDisplay weather ={weather} />
+        {isLoading && <p>Loading weather data...</p>}
+        {error && <p style={{color: "red"}}>{error}</p>}
+        {!isLoading && !error && <WeatherDisplay weather ={weather} />}
+        
 
       </div>
 
