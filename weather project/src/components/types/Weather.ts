@@ -5,6 +5,7 @@ export interface WeatherMain{
 }
 
 export interface WeatherDescription{
+ main:string;
  description: string
 }
 
