@@ -1,6 +1,7 @@
 import { useState } from "react"
 import type { WeatherData } from "./components/types/Weather"
 import { fetchWeather } from "./components/WeatherService/WeatherService";
+import WeatherForm from "./components/WeatherForms/WeatherForm";
 
 
 function App() {
@@ -29,7 +30,7 @@ try{
   return (
     
       <div>
-
+        <WeatherForm onSearch ={searchWeather} />
 
       </div>
 

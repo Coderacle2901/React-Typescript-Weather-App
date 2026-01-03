@@ -1,0 +1,39 @@
+import React, { useState } from "react"
+
+
+// interface type for weather prop
+interface WeatherFormProp {
+    onSearch: (city:string) => void
+}
+
+const WeatherForm = ({onSearch}: WeatherFormProp) => {
+
+    // State variables for saving each city
+const [city, setCity] = useState<string>("");
+
+
+// Function for handling for handling form submission and city search
+const handleSubmit = (e: React.FormEvent<HTMLFormElement>) =>{
+    e.preventDefault();
+    onSearch(city);
+    setCity("")
+}
+
+
+  return (
+<form onSubmit={handleSubmit}>
+         <label htmlFor="weatherText">Enter City:</label>
+        <input
+        type="text"
+        name="weatherText"
+        value={city}
+        onChange={(e)=>setCity(e.target.value)}
+        required
+        />
+        <button type="submit">Search</button>
+</form>
+  )
+}
+
+
+export default WeatherForm
