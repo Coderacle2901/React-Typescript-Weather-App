@@ -1,4 +1,5 @@
 import React, { useState } from "react"
+import styles from './WeatherForms.module.css'
 
 
 // interface type for weather prop
@@ -22,8 +23,9 @@ const handleSubmit = (e: React.FormEvent<HTMLFormElement>) =>{
 
   return (
 <form onSubmit={handleSubmit}>
-         <label htmlFor="weatherText">Enter City:</label>
+         <label htmlFor="weatherText" className={styles.label}>Enter City:</label>
         <input
+        className={styles.input}
         type="text"
         name="weatherText"
         value={city}
