@@ -3,6 +3,7 @@ import type { WeatherData } from "./components/types/Weather"
 import { fetchWeather } from "./components/WeatherService/WeatherService";
 import WeatherForm from "./components/WeatherForms/WeatherForm";
 import WeatherDisplay from "./components/WeatherDisplay/WeatherDisplay";
+import styles from './App.module.css'
 
 
 function App() {
@@ -47,7 +48,7 @@ useEffect(()=>{
       <div>
         <h1>Weather App</h1>
         <WeatherForm onSearch ={searchWeather} />
-        {isLoading && <p>Loading weather data...</p>}
+        {isLoading && <div className={styles.spinner}></div>}
         {error && <p style={{color: "red"}}>{error}</p>}
         {!isLoading && !error && <WeatherDisplay fadeIn={visible} weather ={weather} />}
         
