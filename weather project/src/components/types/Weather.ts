@@ -5,7 +5,7 @@ export interface WeatherMain{
 }
 
 export interface WeatherDescription{
-    description: string;
+ description: string
 }
 
 export interface WeatherWInd{
@@ -16,6 +16,6 @@ export interface WeatherData{
     name: string;
     main: WeatherMain;
     //weather returns an array of description objects and can only be accessed as an array
-    weather: WeatherDescription
+    weather: WeatherDescription[]
     wind: WeatherWInd;
 }
