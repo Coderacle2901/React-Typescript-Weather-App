@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import type { WeatherData } from "./components/types/Weather"
 import { fetchWeather } from "./components/WeatherService/WeatherService";
 import WeatherForm from "./components/WeatherForms/WeatherForm";
@@ -9,12 +9,14 @@ function App() {
 const [weather, setWeather] = useState<WeatherData | null>(null);
 const [error, setError] = useState("");
 const [isLoading, setIsLoading] = useState<boolean>(false);
+const [visible,setVisible] = useState<boolean>(false);
 
-
+// functions that handles weather searches
 const searchWeather = async (city:string) =>{
 try{
   setError("");
   setIsLoading(true);
+  setVisible(false)
 
   const data : WeatherData = await fetchWeather(city);
   setWeather(data);
@@ -28,6 +30,18 @@ try{
 
 }
 
+//useEffect for handling weather display animation
+useEffect(()=>{
+  if(weather){
+    setVisible(true) //triggers the visible class in the weather display css style
+  }else{
+    setVisible(false) // disables the visible class in the weather display css style
+  }
+},[weather])
+
+
+
+
   return (
     
       <div>
@@ -35,7 +49,7 @@ try{
         <WeatherForm onSearch ={searchWeather} />
         {isLoading && <p>Loading weather data...</p>}
         {error && <p style={{color: "red"}}>{error}</p>}
-        {!isLoading && !error && <WeatherDisplay weather ={weather} />}
+        {!isLoading && !error && <WeatherDisplay fadeIn={visible} weather ={weather} />}
         
 
       </div>

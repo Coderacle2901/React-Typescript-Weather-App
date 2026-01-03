@@ -1,0 +1,11 @@
+.weatherText{
+    font-weight: bold;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.5s ease-in, transform 0.5s ease-in ;
+}
+
+.visible{
+    opacity: 1;
+    transform: translateY(0px);
+}
