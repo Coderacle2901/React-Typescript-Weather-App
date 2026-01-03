@@ -1,15 +1,30 @@
+import { useState } from "react"
+import type { WeatherData } from "./components/types/Weather"
+import { fetchWeather } from "./components/WeatherService/WeatherService";
 
 
 function App() {
+const [weather, setWeather] = useState<WeatherData | null>(null);
+const [error, setError] = useState("");
+const [isLoading, setIsLoading] = useState<boolean>(false);
 
 
+const searchWeather = async (city:string) =>{
+try{
+  setError("");
+  setIsLoading(true);
 
+  const data : WeatherData = await fetchWeather(city);
+  setWeather(data);
 
+}catch(error){
+  setError("Error: " + error)
+  setWeather(null);
+}finally{
+  setIsLoading(false)
+}
 
-
-
-
-
+}
 
   return (
     
