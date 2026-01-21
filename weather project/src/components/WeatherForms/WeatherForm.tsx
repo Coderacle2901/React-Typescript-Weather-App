@@ -19,7 +19,7 @@ const WeatherForm = ({ onSearch }: WeatherFormProp) => {
 
 
   return (
-    <form onSubmit={handleSubmit}>
+    <form className={styles.formContainer} onSubmit={handleSubmit}>
       <label htmlFor="weatherText" className={styles.label}>Enter City:</label>
       <input
         className={styles.input}
@@ -29,7 +29,7 @@ const WeatherForm = ({ onSearch }: WeatherFormProp) => {
         onChange={(e) => setCity(e.target.value)}
         required
       />
-      <button type="submit">Search</button>
+      <button className={styles.button} type="submit">Search</button>
     </form>
   )
 }

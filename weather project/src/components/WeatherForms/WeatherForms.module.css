@@ -34,4 +34,20 @@ input:disabled {
   cursor: not-allowed;
 }
 
+/* media query for responsiveness across mobile/smaller devices */
+@media(max-width:460px){
+    .formContainer {
+    padding: 10px;
+    display: flex;
+    flex-direction: column; 
+    gap: 10px;              
+  }
+
+  .input, .button {
+    width: 100%;
+    font-size: 16px;
+    padding: 5px;
+  }
+}
+
     
